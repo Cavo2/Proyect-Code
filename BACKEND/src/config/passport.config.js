@@ -6,7 +6,7 @@ import config from './config.js'
 const localStrategy = passportLocal.Strategy
 
 export default function initializePassportStrategies ( req, res, next ) {
-    let extractor = ExtractJwt.fromExtractors( [ 
+    const extractor = ExtractJwt.fromExtractors( [ 
         ( req ) => {
             let token = null;
             
@@ -17,20 +17,7 @@ export default function initializePassportStrategies ( req, res, next ) {
             return token
         }
     ] )
-
-    passport.use( 'login', new localStrategy( { passReqToCallback: true }, async ( req, username, password, done ) => {
-        /*
-            This line is not strictly necessary, passport checks automatically the username and password before this line is reached, and throws the error 'Missing Credentials' in case of missing
-        */
-        if ( !username || !password ) done ( null, false, { message: 'Incomplete values' } ) 
-        
-        let user = {
-            username: 'username',
-            password: 'password'
-        }
-        done( null, user )
-    } ) )
-
+    
 
     passport.use( 'jwt', new Strategy( {
         jwtFromRequest: extractor,
@@ -45,13 +32,13 @@ export default function initializePassportStrategies ( req, res, next ) {
 
 
 
-    passport.serializeUser( function( user, done ) {
-        done( null, user );
-    });
+    // passport.serializeUser( function( user, done ) {
+    //     done( null, user );
+    // });
       
-    passport.deserializeUser( function( user, done ) {
-        done( null, user );
-    } );
+    // passport.deserializeUser( function( user, done ) {
+    //     done( null, user ); 
+    // } );
 
     next()
 }

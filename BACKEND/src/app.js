@@ -11,6 +11,7 @@ import cookieParser from 'cookie-parser'
 import compression from 'express-compression'
 import cluster from 'cluster'
 import { cpus } from 'os'
+import dns from "node:dns/promises";   
 
 import homeRouter from './routes/home.routes.js'
 import sessionsRouter from './routes/sessions.routes.js'
@@ -20,6 +21,7 @@ import mailingRouter from './routes/mailing.routes.js'
 
 const app = express()
 
+dns.setServers( [ "1.1.1.1", "1.0.0.1" ] );   
 app.use( express.json() )
 app.use( bodyParser.text() )
 app.use( express.urlencoded( { extended: true } ) ) // Allows sending data in the body
@@ -42,7 +44,7 @@ app.use( initializePassportStrategies )
 //     resave: false,
 //     saveUninitialized: false
 // }))
-// const connection = mongoose.connect( config.mongoURL )
+const connection = mongoose.connect( config.mongoURL )
 
 
 

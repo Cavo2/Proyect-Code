@@ -1,12 +1,16 @@
-export default function mongoManager ( model ) { // Generate mongo basic methods
+/*
+    Generate mongo basic methods
+*/
+
+export default function mongoManager ( model ) {
     return class {
         create ( data ) {
             return model.create( data )
         }
-        get () {
+        find () {
             return model.find().lean()
         }
-        getBy ( data ) {
+        findOne ( data ) {
             return model.findOne( data )
         }
         page ( query, options ) {

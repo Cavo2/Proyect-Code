@@ -4,17 +4,22 @@ function passportCall ( name ) {
     return ( req, res, next ) => {
 
         passport.authenticate( name, ( error, user, info ) => {
-            if ( error ) return console.log( 'Error in passportCall: ' + error )
-            /*
-                It is not necessary to throw no-user error with jwt, because it is a strategy that tries to extract user data from cookies, so the cookie is not always present
-            */
-            if ( !user && name !== 'jwt' ) { 
+            if ( name !== 'jwt' ) {
+                console.log( 'Expected JWT, received unknown method' )
+                return res.sendError ( 'Expected JWT, received unknown method' )
+            }
+ 
+            if ( error ) {
+                console.log( 'Error in passportCall: ' + error )
+                return res.sendError ( 'Error in passportCall: ' + error )
+            }
+
+            if ( !user ) {
                 return res.sendError ( info?.message || info?.toString() )
             }
 
-            /*
-                User is false in jwt case
-            */
+
+            
             req.user = user
             next()
         } )( req, res, next )

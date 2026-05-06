@@ -1,0 +1,94 @@
+import constants from '../../archive/constants/constants.js'
+
+
+function resetErrors ( state, dispatch, error ) {
+    /*
+        InternalFunction
+    */
+    const { [ error ]: _, ...newErrors } = state.errors
+    dispatch ( { type: 'set_errors', payload: newErrors } )
+}
+
+function validate ( state, dispatch ) {
+    /*
+        Internal Function
+    */
+    const errors = {}
+
+    if ( !state.email ) {
+        errors.email = "Email is Required"
+    } else if ( !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( state.email ) ) {
+        errors.email = "Invalid Email"
+    }
+
+    if ( !state.password ) {
+        errors.password = "Password is Required"
+    } else if ( state.password.length < 6 ) {
+        errors.password = "Minimum 6 Characters"
+    }
+
+    return errors
+}
+
+
+
+
+function emailOnChange ( state, dispatch, eventObj ) {
+    /*
+        Event Function
+    */
+    state.resetErrors ( 'email' )
+
+    const emailValue = eventObj.target.value
+    dispatch( { type: 'set_email', payload: emailValue } )
+}
+function passwordOnChange ( state, dispatch, eventObj ) {
+    /*
+        Event Function
+    */
+    state.resetErrors ( 'password' )
+
+    const passwordValue = eventObj.target.value
+    dispatch( { type: 'set_password', payload: passwordValue } )
+}
+
+
+async function onSubmit ( state, dispatch, eventObj ) {
+    /*
+        Event Function
+    */
+
+    const errors = state.validate()
+
+    if ( Object.keys( errors ).length > 0 ) return dispatch ( { type: 'set_errors', payload: errors } )
+    
+
+    /*
+        Fetch al Server
+    */
+    await fetch( `${ constants.SERVER_URL }/login`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify( { email: state.email, password: state.password } ),
+        credentials: "include"
+    } )
+    .then ( res => res.json() )
+    .then ( async data => {
+        if ( data.status === 'success' ) {
+            await state.globalContext.setUserData ()
+            await state.globalContext.showSuccessPopUp ( data.message )
+            setTimeout( () => window.location.href = '/', 1000 )
+        }
+        else if ( data.status === 'error' ) state.globalContext.showErrorPopUp ( data.error )
+    } )
+}
+
+
+
+
+
+export default {
+    resetErrors, validate, emailOnChange, passwordOnChange, onSubmit
+}

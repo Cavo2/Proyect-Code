@@ -16,22 +16,23 @@ export default class BaseRouter {
 
 
     get ( path, ...callbacks ) {
-        this.router.get( path, passportCall( 'jwt' ), this.generateCustomResponses, this.applyCallbacks( callbacks ) )
+        this.router.get( path, this.generateCustomResponses, this.applyCallbacks( callbacks ) )
     }
     post ( path, ...callbacks ) {
-        this.router.post( path, passportCall( 'jwt' ), this.generateCustomResponses, this.applyCallbacks( callbacks ) )
+        this.router.post( path, this.generateCustomResponses, this.applyCallbacks( callbacks ) )
     }
     put ( path, ...callbacks ) {
-        this.router.put( path, passportCall( 'jwt' ), this.generateCustomResponses, this.applyCallbacks( callbacks ) )
+        this.router.put( path, this.generateCustomResponses, this.applyCallbacks( callbacks ) )
     }
     delete ( path, ...callbacks ) {
-        this.router.delete( path, passportCall( 'jwt' ), this.generateCustomResponses, this.applyCallbacks( callbacks ) )
+        this.router.delete( path, this.generateCustomResponses, this.applyCallbacks( callbacks ) )
     }
 
 
     generateCustomResponses ( req, res, next ) {
         res.sendSuccess = message => res.send( { status: 'success', message } )
         res.sendError = error => res.send( { status: 'error', error } )
+        res.sendUserAlreadyExistsError = () => res.send ( { status: 'error', error: 'User Already Exists' } )
         next()
     }
     

@@ -1,0 +1,14 @@
+
+
+h2 {
+    color: blue;
+}
+
+.mainPage {
+    width: 100vw;
+    height: 100vh;
+}
+
+.mainPage .galleryContent {
+    padding: 2em 5%;
+}
