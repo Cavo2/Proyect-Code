@@ -21,6 +21,8 @@ class InitProvider extends React.Component {
 
     componentDidMount() {
         window.addEventListener( 'keydown', this.spaceDown );
+
+        this.context.getImages ()
     }
 
     render () {

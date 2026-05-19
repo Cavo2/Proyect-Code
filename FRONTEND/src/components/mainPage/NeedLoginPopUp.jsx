@@ -3,7 +3,7 @@ import MainPageContext from '../../context/mainPage/MainPageContext'
 import { Modal, Box, Button, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
 
-class PopUp extends React.Component {
+class NeedLoginPopUp extends React.Component {
     static contextType = MainPageContext;
 
     constructor( props ) {
@@ -34,7 +34,7 @@ class PopUp extends React.Component {
 
         return (
             <div>
-                <Modal open={ this.context.state.popUpState } onClose={ this.context.tooglePopUp } >
+                <Modal open={ this.context.state.needLoginPopUpState } onClose={ this.context.toogleNeedLoginPopUp } >
 
                     <Box { ...MainBoxProps }>
                         <Typography variant="h6" mb={2}> Join Image Gallery and interact </Typography>
@@ -43,7 +43,7 @@ class PopUp extends React.Component {
 
                         
                         <Box sx={{ 'display': 'flex', 'justify-content': 'space-between', 'paddingRight': '.5em' }}>
-                            <Button variant="outlined" onClick={ this.context.tooglePopUp }> Close </Button>
+                            <Button variant="outlined" onClick={ this.context.toogleNeedLoginPopUp }> Close </Button>
                             <Button variant="outlined" component={ Link } to="/login"> Login </Button>
                         </Box>
                     </Box>
@@ -54,4 +54,4 @@ class PopUp extends React.Component {
     }
 }
 
-export default PopUp;
+export default NeedLoginPopUp;

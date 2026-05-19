@@ -5,6 +5,7 @@ import LoginUI from '../components/login/LoginUI.jsx'
 import InitProvider from '../components/login/InitProvider.jsx'
 import SuccessPopUp from '../components/global/SuccessPopUp.jsx'
 import ErrorPopUp from '../components/global/ErrorPopUp.jsx'
+import SideMenu from '../components/global/SideMenu.jsx'
 
 class Login extends React.Component {
     
@@ -14,6 +15,7 @@ class Login extends React.Component {
     return (
         <>
             <LoginProvider>
+                <SideMenu />
                 <LoginUI />
                 
                 <SuccessPopUp />

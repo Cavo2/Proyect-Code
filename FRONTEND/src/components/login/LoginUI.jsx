@@ -2,6 +2,7 @@ import React from "react";
 import LoginContext from '../../context/login/LoginContext'
 import TextField from '@mui/material/TextField'
 import Button from '@mui/material/Button'
+import { Link } from "react-router-dom";
 /*
     TextField and Button Use the Following Library:
     https://mui.com/material-ui/getting-started/
@@ -49,6 +50,11 @@ class LoginUI extends React.Component {
                         <TextField { ...this.getProps( { type: 'Email', onChange: this.context.emailOnChange } ) } />
                         <TextField { ...this.getProps( { type: 'Password', onChange: this.context.passwordOnChange } ) } />
                         <Button variant="contained" className='submitButton' onClick={ this.context.onSubmit }> Log In </Button>
+                        <Link to='/register'>
+                            <p style={{ marginTop: '15px', color: '#837a7a', cursor: 'pointer', textAlign: 'center', textDecoration: 'underline' }} >
+                                Don't have an account?
+                            </p>
+                        </Link>
                     </div>
                 </div>
             </div>

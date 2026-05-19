@@ -16,6 +16,10 @@ class AddImage extends React.Component {
         this.url = props.url
     }
 
+    onAddImage = () => {
+        this.context.setDropZoneState( true )
+    }
+
 
 
     render () {
@@ -50,7 +54,7 @@ class AddImage extends React.Component {
                 <CardMedia { ...CardMediaProps }/>
 
                 <Box { ...BoxProps }>
-                    <IconButton sx={{ color: 'gray', fontSize: '4em' }} onClick={ this.context.onAddImage }> + </IconButton>
+                    <IconButton sx={{ color: 'gray', fontSize: '4em' }} onClick={ this.onAddImage }> + </IconButton>
                 </Box>
             </Card>
         )

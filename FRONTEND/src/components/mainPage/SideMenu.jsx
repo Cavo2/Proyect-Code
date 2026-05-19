@@ -65,8 +65,8 @@ class SideMenu extends React.Component {
             <Sidebar { ...SidebarProps }>
                 <Menu { ...MenuProps }>
                     <MenuItem> Explore </MenuItem>
-                    <Link to="/myGallery" style={{ textDecoration: "none", color: "inherit" }}> <MenuItem> Personal Gallery </MenuItem> </Link>
-                    <MenuItem> Settings </MenuItem>
+                    <MenuItem component={ <Link to="/myGallery" /> }> Personal Gallery </MenuItem>
+                    <MenuItem component={ <Link to="/profile" /> }> Settings </MenuItem>
                 </Menu>
             </Sidebar>
         )

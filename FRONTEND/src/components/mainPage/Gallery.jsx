@@ -16,12 +16,18 @@ class Gallery extends React.Component {
 
 
     render () { 
+        let imageArray = []
+        if ( this.context.state.imageSearchArray === 'no_result' ) imageArray = []
+        else if ( this.context.state.imageSearchArray.length > 0 ) imageArray = this.context.state.imageSearchArray
+        else if ( this.context.state.imageArray.length > 0 ) imageArray = this.context.state.imageArray
+        else imageArray = []
+
         return (
 
             <Masonry columns={ 4 } spacing={2}>
                 {
-                this.context.state.imageArray && this.context.state.imageArray.map( ( imageUrl, p ) => {
-                    return <ImageEl url={ imageUrl } key={ imageUrl + p }/>
+                imageArray.map( ( obj, p ) => {
+                    return <ImageEl url={ obj.url } imageTitle={ obj.imageTitle } imageDescription={ obj.imageDescription } key={ obj.url + p }/>
                 })
                 }
             </Masonry>

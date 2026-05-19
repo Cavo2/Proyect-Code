@@ -21,11 +21,11 @@ class Gallery extends React.Component {
 
             <Masonry columns={ 4 } spacing={2}>
                 {
-                this.context.state.imageArray && this.context.state.imageArray.map( ( imageUrl, p ) => {
-                    return <ImageEl url={ imageUrl } key={ imageUrl + p }/>
+                this.context.state.imageArray && this.context.state.imageArray.map( ( obj, p ) => {
+                    return <ImageEl url={ obj.url } imageTitle={ obj.imageTitle } imageDescription={ obj.imageDescription } key={ obj.url + p }/>
                 })
                 }
-                <AddImage url={ this.context.state.addImageBackground } />
+                <AddImage url={ this.context.state.addImageBackground }/>
             </Masonry>
             
         )

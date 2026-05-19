@@ -16,13 +16,9 @@ class sessionsRouter extends BaseRouter {
             const userExists = await accountsManager.getByEmail( email )
             if ( userExists ) return res.sendUserAlreadyExistsError ()
 
-            /*
-                IMPORTANT NOTE:
-                Because the backend does not check whether the email is in the correct format, 
-                nor whether the password has at least 6 characters.
-                It is Very Easy for users to Fake Data from the Frontend and store Incorrect Data in the Database. 
-                This still needs to be implemented.
-            */
+            const emailFormatCheck = accountsManager.checkUserEmailFormat ( email )
+            const passwordLengthCheck = accountsManager.checkPasswordLength( password )
+            if ( !emailFormatCheck || !passwordLengthCheck ) return res.sendError ( 'Invalid Data' )
 
             const hashedPassword = bcrypt.hashSync( password, 10 );
 

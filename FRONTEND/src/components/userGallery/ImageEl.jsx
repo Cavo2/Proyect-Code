@@ -14,9 +14,25 @@ class ImageEl extends React.Component {
     constructor ( props ) {
         super( props )
         this.url = props.url
+        this.imageTitle = props.imageTitle
+        this.imageDescription = props.imageDescription
     }
 
+    onRemoveImage = ( event ) => {
+        /*
+            'setCurrentConfiguratingImageUrl' method store the image that the user clicked to remove in a variable
+            'showConfirmRemoveImagePopUp' show a confirmation pop up. When the user clicks and confirms, the process to remove the image will start.
+        */
+        const imageUrl = this.url
+        this.context.setCurrentConfiguratingImageUrl ( imageUrl )
+        this.context.showConfirmRemoveImagePopUp ()
+    }
 
+    onConfigClick = ( event ) => {
+        const imageUrl = this.url
+        this.context.setCurrentConfiguratingImageUrl ( imageUrl )
+        this.context.showImageConfigPopUp ()
+    }
 
     render () {
         const CardProps = {
@@ -57,14 +73,15 @@ class ImageEl extends React.Component {
                     <CardMedia { ...CardMediaProps }/>
 
                     <Box { ...SubBoxProps }>
-                        <IconButton sx={{ color: 'gray' }} onClick={ this.context.onRemoveImage }> 🗑️ </IconButton>
+                        <IconButton sx={{ color: 'gray' }} onClick={ this.onRemoveImage }> 🗑️ </IconButton>
+                        <IconButton sx={{ color: 'gray' }} onClick={ this.onConfigClick }> ⚙️ </IconButton>
                     </Box>
 
                 </Box>
 
                 <CardContent { ...CardContentProps }>
-                    <Typography variant="body1"> Título </Typography>
-                    <Typography variant="body2" color="text.secondary"> Descripción del card </Typography>
+                    <Typography variant="body1"> { this.imageTitle } </Typography>
+                    <Typography variant="body2" color="text.secondary"> { this.imageDescription } </Typography>
                 </CardContent>
             </Card>
         )

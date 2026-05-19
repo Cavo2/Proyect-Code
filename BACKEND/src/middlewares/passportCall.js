@@ -5,7 +5,7 @@ function passportCall ( name ) {
 
         passport.authenticate( name, ( error, user, info ) => {
             if ( name !== 'jwt' ) {
-                console.log( 'Expected JWT, received unknown method' )
+                throw new Error ( 'Expected JWT, received unknown method' )
                 return res.sendError ( 'Expected JWT, received unknown method' )
             }
  
@@ -14,9 +14,9 @@ function passportCall ( name ) {
                 return res.sendError ( 'Error in passportCall: ' + error )
             }
 
-            if ( !user ) {
-                return res.sendError ( info?.message || info?.toString() )
-            }
+            // if ( !user ) {
+            //     return res.sendError ( info?.message || info?.toString() )
+            // }
 
 
             

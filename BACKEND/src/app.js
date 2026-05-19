@@ -16,7 +16,8 @@ import dns from "node:dns/promises";
 import homeRouter from './routes/home.routes.js'
 import sessionsRouter from './routes/sessions.routes.js'
 import mailingRouter from './routes/mailing.routes.js'
-
+import imagesRouter from './routes/images.routes.js'
+import interactionsRouter from './routes/interactions.routes.js'
 
 
 const app = express()
@@ -51,6 +52,9 @@ const connection = mongoose.connect( config.mongoURL )
 app.use( '/', homeRouter )
 app.use( '/', sessionsRouter )
 app.use( '/', mailingRouter )
+app.use( '/', imagesRouter )
+app.use ( '/', interactionsRouter )
+
 
 app.listen( config.PORT, () => {
     console.log( `Server Listened in ${ process.pid }` )

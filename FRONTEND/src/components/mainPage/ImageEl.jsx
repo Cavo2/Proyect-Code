@@ -14,11 +14,39 @@ class ImageEl extends React.Component {
     constructor ( props ) {
         super( props )
         this.url = props.url
+        this.imageTitle = props.imageTitle
+        this.imageDescription = props.imageDescription
+        this.heartLastClick = 0
+    }
+
+    heartOnClick = () => {
+        /*
+            Only allow click every 3 seconds
+        */
+        const now = Date.now ()
+        if ( now - this.heartLastClick < 3000 ) return
+        this.heartLastClick = Date.now()
+
+        if ( !this.context.globalContext.state.loggedIn ) return this.context.toogleNeedLoginPopUp()
+        else this.context.toogleFavorite ( this.url )
+    }
+    commentOnClick = () => {
+        if ( !this.context.globalContext.state.loggedIn ) this.context.toogleNeedLoginPopUp()
+        else {
+            const imageUrl = this.url 
+            this.context.setCurrentConfiguratingImageUrl ( imageUrl )
+            this.context.showCommentsWindow ()
+        }
     }
 
 
 
     render () {
+        const imageInteractions = {
+            favoritesCount: this.context.state.imageArray.find ( image => image.url === this.url )?.favoritesCount,
+            userFavorited: this.context.state.imageArray.find ( image => image.url === this.url )?.userFavorited
+        }
+
         const CardProps = {
             sx: { backgroundColor: 'transparent', boxShadow: 'none', color: 'white', fontFamily: 'Pin Sans, Roboto' }
         }
@@ -57,15 +85,21 @@ class ImageEl extends React.Component {
                     <CardMedia { ...CardMediaProps }/>
 
                     <Box { ...SubBoxProps }>
-                        <IconButton onClick={ this.context.heartOnClick }> ❤️ </IconButton>
-                        <IconButton onClick={ this.context.commentOnClick }> 💬 </IconButton>
+                        <IconButton onClick={ this.heartOnClick } sx={{ fontFamily: 'Arial' }}> 
+                                ❤️ 
+                            <span style={{ fontSize: '.8em', marginTop: '10%', marginLeft: '10%', 
+                                           color: ( imageInteractions.userFavorited && '#8f2c38' || '#898c8d' ) }}> 
+                                { imageInteractions.favoritesCount } 
+                            </span> 
+                        </IconButton>
+                        <IconButton onClick={ this.commentOnClick }> 💬 </IconButton>
                     </Box>
 
                 </Box>
 
                 <CardContent { ...CardContentProps }>
-                    <Typography variant="body1"> Title </Typography>
-                    <Typography variant="body2" color="text.secondary"> A Card Description </Typography>
+                    <Typography variant="body1"> { this.imageTitle } </Typography>
+                    <Typography variant="body2" color="text.secondary"> { this.imageDescription } </Typography>
                 </CardContent>
             </Card>
         )

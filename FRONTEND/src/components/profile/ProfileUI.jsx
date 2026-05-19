@@ -16,10 +16,10 @@ class ProfileUI extends React.Component {
         email: this.context.globalContext.state.email
     }
 
-    return user.name && (
+    return (
         <Box sx={{ display: "flex", flexDirection: "row", height: "100vh" }}>
 
-            <Box sx={{ width: '30%', borderRight: '1px solid gray', padding: '1em', display: 'flex', flexDirection: 'column', gap: '1em' }}>
+            <Box sx={{ width: '30%', borderRight: '1px solid gray', padding: '4em 1em', display: 'flex', flexDirection: 'column', gap: '1em' }}>
                 <Typography variant="h6" mb={2}> Settings </Typography>
 
                 <List>
